@@ -33,7 +33,7 @@ export default function SmartNotesManager() {
 
   const saveNotes = async (updatedNotes) => {
     try {
-      await window.storage.set('notes-data', JSON.stringify(updatedNotes));
+      await window.localStorage.setItem('notes-data', JSON.stringify(updatedNotes));
     } catch (error) {
       console.error('Error saving notes:', error);
     }
@@ -175,7 +175,7 @@ export default function SmartNotesManager() {
               placeholder="Search notes..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-black placeholder:text-gray-500"
             />
           </div>
 
@@ -192,8 +192,7 @@ export default function SmartNotesManager() {
           <div className="flex gap-2 flex-wrap">
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-3 py-1 rounded-full text-sm transition-colors ${
-                selectedCategory === 'all' 
+              className={`px-3 py-1 rounded-full text-sm transition-colors ${selectedCategory === 'all' 
                   ? 'bg-indigo-600 text-white' 
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
@@ -204,8 +203,7 @@ export default function SmartNotesManager() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full text-sm capitalize transition-colors ${
-                  selectedCategory === cat 
+                className={`px-3 py-1 rounded-full text-sm capitalize transition-colors ${selectedCategory === cat 
                     ? 'bg-indigo-600 text-white' 
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
@@ -224,8 +222,7 @@ export default function SmartNotesManager() {
                 setCurrentNote(note);
                 setEditMode(false);
               }}
-              className={`p-4 rounded-lg cursor-pointer transition-all ${
-                currentNote?.id === note.id 
+              className={`p-4 rounded-lg cursor-pointer transition-all ${currentNote?.id === note.id 
                   ? 'bg-indigo-100 border-2 border-indigo-600' 
                   : 'bg-gray-50 hover:bg-gray-100 border-2 border-transparent'
               }`}
@@ -269,7 +266,7 @@ export default function SmartNotesManager() {
                     type="text"
                     value={currentNote.title}
                     onChange={(e) => updateNote('title', e.target.value)}
-                    className="text-2xl font-bold text-gray-800 border-b-2 border-indigo-600 focus:outline-none flex-1 mr-4"
+                    className="text-2xl font-bold text-black border-b-2 border-indigo-600 focus:outline-none flex-1 mr-4"
                   />
                 ) : (
                   <h2 className="text-2xl font-bold text-gray-800">{currentNote.title}</h2>
@@ -316,7 +313,7 @@ export default function SmartNotesManager() {
                 <textarea
                   value={currentNote.content}
                   onChange={(e) => updateNote('content', e.target.value)}
-                  className="w-full h-64 p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                  className="w-full h-64 p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none text-black placeholder:text-gray-500"
                   placeholder="Start writing..."
                 />
               ) : (
@@ -387,7 +384,7 @@ export default function SmartNotesManager() {
                 placeholder="API Key"
                 value={showApiInput ? apiKey : ''}
                 onChange={(e) => setApiKey(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2 text-black placeholder:text-gray-500"
               />
               <button
                 onClick={() => saveApiKey(apiKey)}
@@ -408,11 +405,7 @@ export default function SmartNotesManager() {
                 {chatMessages.map((msg, idx) => (
                   <div
                     key={idx}
-                    className={`p-3 rounded-lg ${
-                      msg.role === 'user'
-                        ? 'bg-indigo-100 ml-auto max-w-[80%]'
-                        : 'bg-gray-100 mr-auto max-w-[80%]'
-                    }`}
+                    className={`p-3 rounded-lg ${msg.role === 'user' ? 'bg-indigo-100 ml-auto max-w-[80%]' : 'bg-gray-100 mr-auto max-w-[80%]'}`}
                   >
                     <p className="text-sm text-gray-800">{msg.content}</p>
                   </div>
@@ -432,7 +425,7 @@ export default function SmartNotesManager() {
                     onChange={(e) => setChatInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && sendChatMessage()}
                     placeholder="Ask about your notes..."
-                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-black placeholder:text-gray-500"
                   />
                   <button
                     onClick={sendChatMessage}
